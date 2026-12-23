@@ -5,7 +5,7 @@ API_TOKEN="$API_TOKEN"
 ACCOUNT_ID="$ACCOUNT_ID"
 PREFIX="Block ads"
 MAX_LIST_SIZE=1000
-MAX_LISTS=350
+MAX_LISTS=100
 MAX_RETRIES=10
 
 # Define error function
@@ -44,6 +44,7 @@ curl -sSfL --retry "$MAX_RETRIES" --retry-all-errors "https://adguardteam.github
     sort -u > adguard_domains.txt || silent_error "Failed to download the domains list"
 
 echo "Clean domains remaining: $(wc -l < adguard_domains.txt)"
+head -n 95000 adguard_domains.txt > tmp.txt && mv tmp.txt adguard_domains.txt
 
 # Ensure the file is not empty
 [[ -s adguard_domains.txt ]] || error "The domains list is empty after processing"
